@@ -1,0 +1,37 @@
+﻿<Window x:Class="Sberbank.AccountantWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Начисление ЗП" Width="1000" Height="650" MinWidth="800" MinHeight="550" Style="{StaticResource WindowStyle}" WindowStartupLocation="CenterScreen">
+<DockPanel>
+<Border DockPanel.Dock="Top" Background="{StaticResource Primary}" Padding="14,8">
+<DockPanel>
+<Button DockPanel.Dock="Right" Content="Выйти" Click="Logout_Click"/>
+<ContentControl DockPanel.Dock="Left" Template="{StaticResource Logo}" VerticalAlignment="Center"/>
+<TextBlock Text="Начисление ЗП" Foreground="White" FontSize="18" HorizontalAlignment="Center"/>
+</DockPanel>
+</Border>
+<Grid Margin="10">
+<Grid>
+<Grid.ColumnDefinitions><ColumnDefinition Width="300"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+<ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="0,0,8,0"><TextBlock Text="Работник (выберите):"/>
+<DataGrid x:Name="EmpGrid" Height="180" SelectionChanged="Emp_Changed">
+<DataGrid.Columns>
+<DataGridTextColumn Header="ФИО" Binding="{Binding FullName}" Width="*"/>
+<DataGridTextColumn Header="Ставка/час" Binding="{Binding HourRate}" Width="90"/>
+</DataGrid.Columns>
+</DataGrid>
+<TextBlock x:Name="RateText"/>
+<TextBlock Text="Отработано часов:"/>
+<TextBox x:Name="HoursBox" />
+<Button Content="Начислить" Click="Add_Click" /><Button Content="Экспорт в TXT" Click="Export_Click" /></StackPanel></ScrollViewer>
+<DockPanel Grid.Column="1"><TextBlock x:Name="TotalText" DockPanel.Dock="Bottom" FontSize="18" FontWeight="Bold"/><DataGrid x:Name="AccGrid" >
+<DataGrid.Columns>
+<DataGridTextColumn Header="Дата" Binding="{Binding Date, StringFormat=dd.MM.yyyy}" Width="*"/>
+<DataGridTextColumn Header="ФИО" Binding="{Binding FullName}" Width="2*"/>
+<DataGridTextColumn Header="Часы" Binding="{Binding Hours}" Width="*"/>
+<DataGridTextColumn Header="Ставка" Binding="{Binding Rate}" Width="*"/>
+<DataGridTextColumn Header="Сумма" Binding="{Binding Sum}" Width="*"/>
+</DataGrid.Columns>
+</DataGrid></DockPanel>
+</Grid>
+</Grid>
+</DockPanel>
+</Window>
