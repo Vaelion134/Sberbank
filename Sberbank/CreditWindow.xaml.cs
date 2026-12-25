@@ -23,7 +23,6 @@ namespace Sberbank
 
         private void Type_Changed(object sender, SelectionChangedEventArgs e)
         {
-            // событие срабатывает ещё во время загрузки окна, когда панелей нет
             if (SimplePanel == null || CarPanel == null) return;
             SimplePanel.Visibility = IsCar ? Visibility.Collapsed : Visibility.Visible;
             CarPanel.Visibility = IsCar ? Visibility.Visible : Visibility.Collapsed;
